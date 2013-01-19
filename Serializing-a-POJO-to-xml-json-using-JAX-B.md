@@ -5,7 +5,7 @@ On most jax-rs web services, you are going to have the need to take java objects
 This tutorial assumes that you already have a jersey project.  If not, follow the see the [[Create a "Hello World" jersey project]] tutorial.
 
 JAXB
-=====
+----
 [JSR-222](http://jcp.org/en/jsr/detail?id=222), or JAXB, is a standard for binding a java class to XML.  Sun/Oracle has created a [JAXB reference implementation](http://jaxb.java.net) that is included with Jersey.
 
 JAXB allows for you to annotate your java classes to describe the relationship between your classes and xml.
@@ -14,3 +14,26 @@ For the purpose of usage with this tutorial, the following are the key annotatio
 - [@XmlRootElement](https://jaxb.dev.java.net/nonav/2.1.3/docs/api/javax/xml/bind/annotation/XmlRootElement.html): place at the class level to instruct that this is a root level class that can be serialized.  You can specify the root xml element name.  This annotation will be placed on all root classes that will be returned from your rest web services.
 - [@XmlElement](https://jaxb.dev.java.net/nonav/2.1.3/docs/api/javax/xml/bind/annotation/XmlElement.html): place at the field/method level to instruct that this is an item that should be serialized, and placed as a xml element.  For your purposes this can be placed on the field or the getter/setter methods of the classes returned by your rest web services.
 - [@XmlAttribute](https://jaxb.dev.java.net/nonav/2.1.3/docs/api/javax/xml/bind/annotation/XmlAttribute.html): very similar to the @XmlElement, except that the item is serialized as an xml attribute.  Complex objects cannot be serialized as an xml attribute.
+
+Built in POJO mapping
+---------------------
+If you worked through the example on [[Serializing a POJO to json using built in jersey support]], remember that we invoke the web service and asked for json:
+```
+> curl -H Accept:application/json http://localhost:8080/jersey-starterkit/rest/customer/id/1
+{"id":"1","name":"Mighty Pulpo","city":"austin","state":"TX"}
+```
+
+Suppose that we asked for XML:
+```
+> curl -H Accept:application/xml http://localhost:8080/jersey-starterkit/rest/customer/id/1
+(error)
+```
+
+Looking in the web server logs reveals that Jersey could not determine how to map the customer object to xml:
+```
+javax.ws.rs.WebApplicationException: com.sun.jersey.api.MessageException: A message body writer for Java class jayray.net.Orders.Customer, and Java type class jayray.net.Orders.Customer, and MIME media type application/xml was not found
+```
+
+The problem is that the built in json support does not handle xml.
+
+JAXB to the rescue.
