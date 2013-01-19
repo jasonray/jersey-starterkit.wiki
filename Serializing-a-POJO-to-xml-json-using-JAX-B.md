@@ -116,7 +116,61 @@ Support for nested objects
 --------------------------
 JAXB (as does the built in pojo mapping) also supports hierarchal object structures.  Suppose that we want the address to be represented as a child object.  Refactoring leads to:
 
-(put in classes)
+```
+public class Address {
+	private String city;
+	private String state;
+
+	public String getCity() {
+		return city;
+	}
+
+	public void setCity(String city) {
+		this.city = city;
+	}
+
+	public String getState() {
+		return state;
+	}
+
+	public void setState(String state) {
+		this.state = state;
+	}
+}
+
+@XmlRootElement()
+public class Customer {
+	private String id;
+	private String name;
+	private Address address;
+
+	public String getId() {
+		return id;
+	}
+
+	public void setId(String id) {
+		this.id = id;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public Address getAddress() {
+		return address;
+	}
+
+	public void setAddress(Address address) {
+		this.address = address;
+	}
+}
+```
+
+Note that because the address is not a root element, it does not need the @XmlRootElement tag on it.
 
 Compile and deploy and exercise (formatted for readability):
 ```
@@ -135,4 +189,42 @@ Compile and deploy and exercise (formatted for readability):
 ```
 
 Looks good!  Support for nested objects looks to work out pretty well, also.
+
+Support for arrays/collections
+------------------------------
+Jersey/JAXB supports arrays/collections.  Let's turn the address into a collection of addresses:
+
+```
+@XmlRootElement()
+public class Customer {
+	private String id;
+	private String name;
+	private List<Address> addresses = new ArrayList<Address>();
+
+	public String getId() {
+		return id;
+	}
+
+	public void setId(String id) {
+		this.id = id;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public List<Address> getAddresses() {
+		return addresses;
+	}
+
+	public void setAddresses(List<Address> address) {
+		this.addresses = address;
+	}
+}
+```
+
 
