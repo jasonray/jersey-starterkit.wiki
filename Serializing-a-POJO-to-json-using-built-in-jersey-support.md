@@ -1,6 +1,6 @@
 Intro
 =====
-On most an jax-rs web service, you are going to have the need to take java objects and serialize to xml or json.  This tutorial explains one method for taking a POJO and serializing to json utilizing built in support from jersey.
+On most jax-rs web services, you are going to have the need to take java objects and serialize to xml or json.  This tutorial explains one method for taking a POJO and serializing to json utilizing built in support from jersey.
 
 This tutorial assumes that you already have a jersey project.  If not, follow the see the [[Create a "Hello World" jersey project]] tutorial.
 
