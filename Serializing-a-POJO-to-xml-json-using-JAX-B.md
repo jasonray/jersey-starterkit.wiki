@@ -36,4 +36,53 @@ javax.ws.rs.WebApplicationException: com.sun.jersey.api.MessageException: A mess
 
 The problem is that the built in json support does not handle xml.
 
-JAXB to the rescue.
+Time for JAXB.
+
+Utilizing JAXB for Object Serialization
+=======================================
+Create a simple java DTO.  To this class, add the @XmlRootElement annotation:
+```
+@XmlRootElement()
+public class Customer {
+	private String id;
+	private String name;
+	private String city;
+	private String state;
+
+	public String getId() {
+		return id;
+	}
+
+	public void setId(String id) {
+		this.id = id;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getCity() {
+		return city;
+	}
+
+	public void setCity(String city) {
+		this.city = city;
+	}
+
+	public String getState() {
+		return state;
+	}
+
+	public void setState(String state) {
+		this.state = state;
+	}
+}
+```
+
+
+
+
