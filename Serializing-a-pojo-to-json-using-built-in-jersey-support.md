@@ -119,3 +119,9 @@ Using curl:
 > curl -H Accept:application/json http://localhost:8080/jersey-starterkit/rest/customer/id/1
 {"id":"1","name":"Mighty Pulpo","city":"austin","state":"TX"}
 ```
+
+Further Reading
+===============
+- If you need to config a jersey, project, clone the jersey-startkit
+- [Jersey documentation](http://jersey.java.net/nonav/documentation/latest/json.html#json.pojo.approach.section) on pojo support
+- Similar [tutorial](http://www.mkyong.com/webservices/jax-rs/json-example-with-jersey-jackson/) on pojo support
