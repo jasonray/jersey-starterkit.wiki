@@ -43,7 +43,7 @@ My full web.xml now looks like:
 </web-app>
 ```
 
-Create pogo
+Create POJO
 ===========
 Create a simple java DTO, such as:
 ```
