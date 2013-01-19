@@ -170,3 +170,13 @@ The full web.xml looks like:
 </web-app>
 ```
 
+Compile, deploy, and exercise
+=============================
+To compile, run 
+`./gradlew clean war`
+
+I am running apache-tomcat, so I am going to deploy by copying the created war from /builds/lib to my apache-tomcat webapps directory:
+`cp build/libs/jersey-starterkit.war /Applications/apache-tomcat-6.0.33/webapps/`
+
+To exercise the web service, open a browser to the URL or use curl to exercise the URL:
+`curl localhost:8080/jersey-helloworld/rest/hello`
