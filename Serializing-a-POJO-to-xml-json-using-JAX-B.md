@@ -81,8 +81,58 @@ public class Customer {
 		this.state = state;
 	}
 }
+
+Create a resource class to expose this:
+```
+@Path("customer")
+public class CustomerResource {
+
+	@GET
+	@Path("id/{id}")
+	@Produces({ MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML })
+	public Customer getCustomer(@PathParam("id") String id) {
+		Customer customer = new Customer();
+		customer.setId(id);
+		customer.setCity("austin");
+		customer.setState("TX");
+		customer.setName("Mighty Pulpo");
+		return customer;
+	}
+}
 ```
 
+Compile and deploy and exercise:
 
+```
+> curl -H Accept:application/xml http://localhost:8080/jersey-starterkit/rest/customer/id/1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><customer><city>austin</city><id>1</id><name>Mighty Pulpo</name><state>TX</state></customer>
+> curl -H Accept:application/json http://localhost:8080/jersey-starterkit/rest/customer/id/1
+{"id":"1","name":"Mighty Pulpo","city":"austin","state":"TX"}
+```
 
+Looks good!  Support for elements seem to work out pretty well.
+
+Support for nested objects
+--------------------------
+JAXB (as does the built in pojo mapping) also supports hierarchal object structures.  Suppose that we want the address to be represented as a child object.  Refactoring leads to:
+
+(put in classes)
+
+Compile and deploy and exercise (formatted for readability):
+```
+> curl -H Accept:application/xml http://localhost:8080/jersey-starterkit/rest/customer/id/1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<customer>
+   <address>
+      <city>austin</city>
+      <state>TX</state>
+   </address>
+   <id>1</id>
+   <name>Mighty Pulpo</name>
+</customer>
+> curl -H Accept:application/json http://localhost:8080/jersey-starterkit/rest/customer/id/1
+{"id":"1","name":"Mighty Pulpo","city":"austin","state":"TX"}
+```
+
+Looks good!  Support for nested objects looks to work out pretty well, also.
 
