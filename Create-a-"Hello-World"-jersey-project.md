@@ -1,8 +1,6 @@
 Intro
 =====
-Working with [jax-rs](http://jsr311.java.net) and [Jersey](http://jersey.java.net) (Sun/Oracle's reference implementation of jax-rs) for the last few years, I've collected several tutorials.
-
-This one is a "hello-world" of sorts.  I am using gradle to build and deploying to tomcat for this example.  
+This tutorial is a "hello-world" of sorts to show how to create a basic jersey project.  I am using gradle to build and deploying to tomcat for this example.  
 
 I just want a starter project!
 ==============================
