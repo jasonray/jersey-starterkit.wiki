@@ -1,12 +1,12 @@
 Intro
 =====
-On most an jax-rs web service, you are going to have the need to take java objects and serialize to xml or json.  This tutorial explains one method for taking a pojo and serializing to json utilizing built in support from jersey.
+On most an jax-rs web service, you are going to have the need to take java objects and serialize to xml or json.  This tutorial explains one method for taking a POJO and serializing to json utilizing built in support from jersey.
 
 This tutorial assumes that you already have a jersey project.  If not, follow the see the [[Create a "Hello World" jersey project]] tutorial.
 
-Turn on pojo support
+Turn on POJO support
 ====================
-To turn on pojo support, add an init param to the servlet config in web.xml
+To turn on POJO support, add an init param to the servlet config in web.xml
 ```
 <init-param>
    <param-name>com.sun.jersey.api.json.POJOMappingFeature</param-name>
@@ -123,5 +123,5 @@ Using curl:
 Further Reading
 ===============
 - If you need to config a jersey, project, clone the [jersey-startkit](https://github.com/jasonray/jersey-starterkit)
-- [Jersey documentation](http://jersey.java.net/nonav/documentation/latest/json.html#json.pojo.approach.section) on pojo support
-- Similar [tutorial](http://www.mkyong.com/webservices/jax-rs/json-example-with-jersey-jackson/) on pojo support
+- [Jersey documentation](http://jersey.java.net/nonav/documentation/latest/json.html#json.pojo.approach.section) on POJO support
+- Similar [tutorial](http://www.mkyong.com/webservices/jax-rs/json-example-with-jersey-jackson/) on POJO support
