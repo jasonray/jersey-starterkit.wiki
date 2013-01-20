@@ -416,6 +416,16 @@ JSONConfiguration.natural() represents one of several presets.  Below are some o
 <tr><td><a href='http://jersey.java.net/nonav/apidocs/1.17/jersey/com/sun/jersey/api/json/JSONConfiguration.Notation.html#MAPPED_JETTISON'>mapped jettison</a></td><td>{"userTable":{"columns":[{"id":"userid","label":"UserID"},{"id":"name","label":"User Name"}],"rows":{"userid":1621,"name":"Grotefend"}}}</td></tr>
 </table>
 
+Compile, deploy, and exercise:
+```
+curl -H Accept:application/xml http://localhost:8080/jersey-starterkit/rest/customer/id/1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><customer><address addressType="home"><city>austin</city><state>TX</state></address><address addressType="work"><city>sterling</city><state>VA</state></address><id>1</id><name>Mighty Pulpo</name></customer>j
+
+curl -H Accept:application/json http://localhost:8080/jersey-starterkit/rest/customer/id/1
+{"address":[{"addressType":"home","city":"austin","state":"TX"},{"addressType":"work","city":"sterling","state":"VA"}],"id":"1","name":"Mighty Pulpo"}
+```
+
 Reference
 =========
 - JSON/JAXB: [http://jersey.java.net/nonav/documentation/latest/json.html#json.jaxb.approach.section]
+
