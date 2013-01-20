@@ -427,5 +427,4 @@ curl -H Accept:application/json http://localhost:8080/jersey-starterkit/rest/cus
 
 Reference
 =========
-- JSON/JAXB: [http://jersey.java.net/nonav/documentation/latest/json.html#json.jaxb.approach.section]
-
+- [Jersey documentation on JSON](http://jersey.java.net/nonav/documentation/latest/json.html#json.jaxb.approach.section)
