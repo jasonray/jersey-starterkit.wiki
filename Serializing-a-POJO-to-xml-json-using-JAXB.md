@@ -307,3 +307,73 @@ public class Customer {
 	}
 }
 ```
+
+Support for xml attributes
+--------------------------
+Jersey/JAXB also supports xml attributes.  Suppose that we want to address an attribute to address that denotes if the address is a home or work address.
+
+In the class below, I use `@XmlAccessorType(XmlAccessType.NONE)` with `@XmlAttribute` to specify which fields are serialized via element vs attribute.
+
+```
+
+@XmlAccessorType(XmlAccessType.NONE)
+public class Address {
+	@XmlElement
+	private String city;
+	@XmlElement
+	private String state;
+	@XmlAttribute
+	private String addressType;
+
+	public String getCity() {
+		return city;
+	}
+
+	public void setCity(String city) {
+		this.city = city;
+	}
+
+	public String getState() {
+		return state;
+	}
+
+	public void setState(String state) {
+		this.state = state;
+	}
+
+	public String getAddressType() {
+		return addressType;
+	}
+
+	public void setAddressType(String addressType) {
+		this.addressType = addressType;
+	}
+}
+```
+
+Compile, deploy, and exercise:
+```
+> curl -H Accept:application/xml http://localhost:8080/jersey-starterkit/rest/customer/id/1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<customer>
+   <address addressType="home">
+      <city>austin</city>
+      <state>TX</state>
+   </address>
+   <address addressType="work">
+      <city>sterling</city>
+      <state>VA</state>
+   </address>
+   <id>1</id>
+   <name>Mighty Pulpo</name>
+</customer>
+
+> curl -H Accept:application/json http://localhost:8080/jersey-starterkit/rest/customer/id/1
+{"address":[{"@addressType":"home","city":"austin","state":"TX"},{"@addressType":"work","city":"sterling","state":"VA"}],"id":"1","name":"Mighty Pulpo"}
+```
+
+The xml looks good, but what about the json?  What are those "@" symbols doing in there?!?
+
+The problem is in how the json parser is using the jaxb annotations.  Presumably because of potential conflicts between an xml element and xml attribute with the same name, or to optimize parsing from json to object, the "@" is put into the xml attributes items in the json.
+
+Its ugly and makes it difficult for client side parsing from javascript - you cannot use the built in javascript parsing to object.
