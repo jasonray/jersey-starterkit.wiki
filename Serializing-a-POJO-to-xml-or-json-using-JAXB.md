@@ -429,3 +429,4 @@ Reference
 =========
 - [Jersey documentation on JSON](http://jersey.java.net/nonav/documentation/latest/json.html#json.jaxb.approach.section)
 - [JSON JAXB Context Usage](http://www.massapi.com/class/js/JSONJAXBContext.html)
+- [better JSON support](https://blogs.oracle.com/japod/entry/better_json_available_in_jersey)
