@@ -229,4 +229,81 @@ public class Customer {
 }
 ```
 
+Make supporting changes in the resource class, compile, deploy, and exercise:
+```
+> curl -H Accept:application/xml http://localhost:8080/jersey-starterkit/rest/customer/id/1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<customer>
+   <addresses>
+      <city>austin</city>
+      <state>TX</state>
+   </addresses>
+   <addresses>
+      <city>sterling</city>
+      <state>VA</state>
+   </addresses>
+   <id>1clear</id>
+   <name>Mighty Pulpo</name>
+</customer>
 
+> curl -H Accept:application/json http://localhost:8080/jersey-starterkit/rest/customer/id/1
+{"addresses":[{"city":"austin","state":"TX"},{"city":"sterling","state":"VA"}],"id":"1","name":"Mighty Pulpo"}
+```
+
+Hmm.  The xml doesn't quite look right.  We would desire:
+```
+<customer>
+   <addresses>
+      <address>
+      </address>
+      <address>
+      </address>
+   </addresses>
+</customer>
+```
+OR
+
+```
+<customer>
+   <address>
+   </address>
+   <address>
+   </address>
+</customer>
+```
+
+If the latter is desired, we simply need to override the element name with `@XmlElement(name="address")`:
+```
+
+@XmlRootElement()
+public class Customer {
+	private String id;
+	private String name;
+	private List<Address> addresses = new ArrayList<Address>();
+
+	public String getId() {
+		return id;
+	}
+
+	public void setId(String id) {
+		this.id = id;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	@XmlElement(name="address")
+	public List<Address> getAddresses() {
+		return addresses;
+	}
+
+	public void setAddresses(List<Address> address) {
+		this.addresses = address;
+	}
+}
+```
