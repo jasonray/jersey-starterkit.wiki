@@ -81,8 +81,10 @@ public class Customer {
 		this.state = state;
 	}
 }
+```
 
 Create a resource class to expose this:
+
 ```
 @Path("customer")
 public class CustomerResource {
