@@ -378,6 +378,43 @@ The problem is in how the json parser is using the jaxb annotations.  Presumably
 
 Its ugly and makes it difficult for client side parsing from javascript - you cannot use the built in javascript parsing to object.
 
-Enhanced Support for JSON
--------------------------
-TODO: custom JSON/JAXB configuration [http://jersey.java.net/nonav/documentation/latest/json.html#json.jaxb.approach.section]
+Specifying Configuration for JSON
+---------------------------------
+At times, you are going to need to specify configuration options for serializing JSON.  Jersey/JAXB gives you ability to specify several configuration items, including choosing from several presets.
+
+To specify configuration, we need to create a custom [ContextResolver](http://jersey.java.net/nonav/apidocs/1.17/jersey/javax/ws/rs/ext/ContextResolver.html).  This class will return a custom [JSONJAXBContext](http://jersey.java.net/nonav/apidocs/1.17/jersey/com/sun/jersey/api/json/JSONJAXBContext.html), which includes a custom [JSONConfiguration](http://jersey.java.net/nonav/apidocs/1.17/jersey/com/sun/jersey/api/json/JSONConfiguration.html).
+
+Here is an example:
+
+```
+@Provider
+public class JAXBContextResolver implements ContextResolver<JAXBContext> {
+
+	private JAXBContext context;
+	private Class[] types = { Address.class, Customer.class, CustomerResource.class };
+
+	public JAXBContextResolver() throws Exception {
+		this.context = new JSONJAXBContext(JSONConfiguration.natural().build(), types);
+	}
+
+	public JAXBContext getContext(Class<?> objectType) {
+		for (Class type : types) {
+			if (type == objectType) {
+				return context;
+			}
+		}
+		return null;
+	}
+}
+```
+
+JSONConfiguration.natural() represents one of several presets.  Below are some others and their sample from the [javadocs](http://jersey.java.net/nonav/apidocs/1.17/jersey/com/sun/jersey/api/json/JSONConfiguration.Notation.html):
+- [natural](http://jersey.java.net/nonav/apidocs/1.17/jersey/com/sun/jersey/api/json/JSONConfiguration.Notation.html#NATURAL): {"columns":[{"id":"userid","label":"UserID"},{"id":"name","label":"User Name"}],"rows":[{"userid":1621,"name":"Grotefend"}]}
+
+
+
+
+
+Reference
+=========
+- JSON/JAXB: [http://jersey.java.net/nonav/documentation/latest/json.html#json.jaxb.approach.section]
