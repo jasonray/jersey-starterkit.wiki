@@ -377,3 +377,7 @@ The xml looks good, but what about the json?  What are those "@" symbols doing i
 The problem is in how the json parser is using the jaxb annotations.  Presumably because of potential conflicts between an xml element and xml attribute with the same name, or to optimize parsing from json to object, the "@" is put into the xml attributes items in the json.
 
 Its ugly and makes it difficult for client side parsing from javascript - you cannot use the built in javascript parsing to object.
+
+Enhanced Support for JSON
+-------------------------
+TODO: custom JSON/JAXB configuration [http://jersey.java.net/nonav/documentation/latest/json.html#json.jaxb.approach.section]
