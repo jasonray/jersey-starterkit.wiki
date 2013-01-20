@@ -15,3 +15,4 @@ Tutorials
 =========
 - [[Create a "Hello World" jersey project]]
 - [[Serializing a POJO to json using built in jersey support]]
+- [[Serializing a POJO to xml or json using JAXB]]
