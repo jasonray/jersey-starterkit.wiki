@@ -414,10 +414,11 @@ JSONConfiguration.natural() represents one of several presets.  Below are some o
 - [mapped](http://jersey.java.net/nonav/apidocs/1.17/jersey/com/sun/jersey/api/json/JSONConfiguration.Notation.html#MAPPED) Default: {"columns":[{"id":"userid","label":"UserID"},{"id":"name","label":"User Name"}],"rows":{"userid":"1621","name":"Grotefend"}}
 - [mapped jettison](http://jersey.java.net/nonav/apidocs/1.17/jersey/com/sun/jersey/api/json/JSONConfiguration.Notation.html#MAPPED_JETTISON): {"userTable":{"columns":[{"id":"userid","label":"UserID"},{"id":"name","label":"User Name"}],"rows":{"userid":1621,"name":"Grotefend"}}}
 
-||c1||c2||
-|a|b|
 
-
+<table>
+   <tr><td>c1</td><td>c2</td></tr>
+   <tr><td>c1</td><td>c2</td></tr>
+</table>
 
 Reference
 =========
