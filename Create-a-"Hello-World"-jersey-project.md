@@ -2,7 +2,7 @@ Intro
 =====
 This tutorial is a "hello-world" of sorts to show how to create a basic jersey project.  I am using gradle to build and deploying to tomcat for this example.  
 
-I just want a starter project!
+tldr; I just want a starter project!
 ==============================
 If you don't care about the steps and just want a sample project, you can clone from [jersey-starterkit](https://github.com/jasonray/jersey-starterkit).
 
