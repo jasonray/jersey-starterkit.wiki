@@ -43,6 +43,22 @@ My full web.xml now looks like:
 </web-app>
 ```
 
+Specify dependencies
+====================
+Add a dependency on the `jersey-json` library in your `build.gradle` file:
+```
+dependencies {
+    compile "javax.ws.rs:jsr311-api:1.1.1"
+
+    compile 'com.sun.jersey:jersey-server:1.13'
+    compile 'com.sun.jersey:jersey-core:1.13'
+    compile 'com.sun.jersey:jersey-servlet:1.13'
+    compile 'com.sun.jersey:jersey-json:1.13'
+
+    testCompile "junit:junit-dep:4.10"
+}
+```
+
 Create POJO
 ===========
 Create a simple java DTO, such as:
