@@ -18,7 +18,7 @@ Create a `build.gradle` file with jax-rs and jersey dependencies.
 
 If you are using eclipse, the eclipse plugin allow you to run `gradle eclipseClasspath` to build out the classpath with dependencies.
 
-```
+```groovy
 apply plugin: 'java'
 apply plugin: 'eclipse'
 apply plugin: 'war'
@@ -55,7 +55,7 @@ Create a new class that represents your resource.  On this class add the [@Path]
 
 Note: if you are unable to resolve the javax.ws.rs.Path import it is likely that you have not yet pulled in the dependencies using gradle from earlier.
 
-```
+```java
 import javax.ws.rs.Path;
 
 @Path("hello")
@@ -65,7 +65,7 @@ public class HelloWorldResource {
 
 Now that we have the resource class, lets add a web service / resource method.  For this, we will create a method of "sayHello" and apply the [@GET](http://jsr311.java.net/nonav/releases/1.1/javax/ws/rs/GET.html) attribute.
 
-```
+```java
 @GET
 public String sayhello() {
    return "hello";
@@ -73,7 +73,8 @@ public String sayhello() {
 ```
 
 We can also specify the media type of the result using the [@Produces](http://jsr311.java.net/nonav/releases/1.1/javax/ws/rs/Produces.html) attribute:
-```
+
+```java
 @GET
 @Produces(MediaType.TEXT_PLAIN)
 public String sayhello() {
@@ -82,7 +83,8 @@ public String sayhello() {
 ```
 
 My final class looks like:
-```
+
+```java
 package jayray.net.hello;
 
 import javax.ws.rs.GET;
@@ -108,14 +110,16 @@ Jersey works by using a servlet to capture calls to a URL, and routing to the co
 To configure to which URL's the servlet will listen, we need to add a servlet section to the web.xml file.
 
 First, if you don't already have one, create a web.xml file to /src/main/webapp/WEB-INF:
-```
+
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:web="http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" id="WebApp_ID" version="2.5">
 </web-app>
 ```
 
 Next, add the servlet definition, and specify to start on startup.  The name is arbitrary and the class references the class from the jersey package. 
-```
+
+```xml
 <servlet>
    <servlet-name>jersey</servlet-name>
    <servlet-class>com.sun.jersey.spi.container.servlet.ServletContainer</servlet-class>
@@ -124,7 +128,8 @@ Next, add the servlet definition, and specify to start on startup.  The name is 
 ```
 
 Next, Jersey needs to know which classes could possibly be resource classes.  To do this we use an init param to specify the packages that contain the resource classes.  This can be a semicolon delimited list.  In my example, my resource class is in the `jayray` namespace so I add the following to my servlet definition:
-```
+
+```xml
 <init-param>
    <param-name>com.sun.jersey.config.property.packages</param-name>
    <param-value>jayray</param-value>
@@ -132,7 +137,8 @@ Next, Jersey needs to know which classes could possibly be resource classes.  To
 ```
 
 Last, we need to specify which URL's get routed to Jersey.  You can route all ("*") or a limited set.  I generally use "rest" or "api" as my root.
-```
+
+```xml
 <servlet-mapping>
    <servlet-name>Jersey</servlet-name>
    <url-pattern>/rest/*</url-pattern>
@@ -140,8 +146,8 @@ Last, we need to specify which URL's get routed to Jersey.  You can route all ("
 ```
 
 The full web.xml looks like:
-```
 
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:web="http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" id="WebApp_ID" version="2.5">
 	<display-name>jersey sample</display-name>
@@ -174,7 +180,11 @@ To compile, run
 `./gradlew clean war`
 
 I am running apache-tomcat, so I am going to deploy by copying the created war from /builds/lib to my apache-tomcat webapps directory:
-`cp build/libs/jersey-starterkit.war /Applications/apache-tomcat-6.0.33/webapps/`
+```console
+cp build/libs/jersey-starterkit.war /Applications/apache-tomcat-6.0.33/webapps/
+```
 
 To exercise the web service, open a browser to the URL or use curl to exercise the URL:
-`curl localhost:8080/jersey-helloworld/rest/hello`
+```console
+curl localhost:8080/jersey-helloworld/rest/hello
+```
