@@ -121,7 +121,7 @@ Next, add the servlet definition, and specify to start on startup.  The name is 
 
 ```xml
 <servlet>
-   <servlet-name>jersey</servlet-name>
+   <servlet-name>Jersey</servlet-name>
    <servlet-class>com.sun.jersey.spi.container.servlet.ServletContainer</servlet-class>
    <load-on-startup>1</load-on-startup>
 </servlet>
