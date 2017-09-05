@@ -51,7 +51,7 @@ The resource class is your actual endpoint for your webservice.  If you are foll
 
 For this demo, we will use the obligatory hello world.
 
-Create a new class that represents your resource.  On this class add the [@Path](http://jsr311.java.net/nonav/releases/1.1/javax/ws/rs/Path.html) attribute.  This attribute take a single value that represents the path to access this resource.
+Create a new class, `hello.java`, that represents your resource.  On this class add the [@Path](http://jsr311.java.net/nonav/releases/1.1/javax/ws/rs/Path.html) attribute.  This attribute take a single value that represents the path to access this resource.
 
 Note: if you are unable to resolve the javax.ws.rs.Path import it is likely that you have not yet pulled in the dependencies using gradle from earlier.
 
