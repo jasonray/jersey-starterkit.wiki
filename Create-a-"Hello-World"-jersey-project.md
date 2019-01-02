@@ -186,5 +186,5 @@ cp build/libs/jersey-starterkit.war /Applications/apache-tomcat-6.0.33/webapps/
 
 To exercise the web service, open a browser to the URL or use curl to exercise the URL:
 ```console
-curl localhost:8080/jersey-helloworld/rest/hello
+curl localhost:8080/jersey-starterkit/rest/hello
 ```
